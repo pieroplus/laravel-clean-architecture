@@ -32,4 +32,14 @@ class Author
     {
         return $this->updatedAt;
     }
+
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function setUpdatedAt(): void
+    {
+        $this->updatedAt = new DateTimeImmutable;
+    }
 }

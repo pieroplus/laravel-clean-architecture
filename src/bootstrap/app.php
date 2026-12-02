@@ -1,6 +1,7 @@
 <?php
 
 use App\Application\Exceptions\Authors\AuthorCreateException;
+use App\Application\Exceptions\Authors\AuthorDeleteException;
 use App\Application\Exceptions\Authors\AuthorNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -39,6 +40,10 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (AuthorCreateException $e, Request $request) {
+            return response()->json(['message' => $e->getMessage()], 500);
+        });
+
+        $exceptions->render(function (AuthorDeleteException $e, Request $request) {
             return response()->json(['message' => $e->getMessage()], 500);
         });
 

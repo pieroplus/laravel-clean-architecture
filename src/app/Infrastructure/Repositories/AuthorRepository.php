@@ -38,6 +38,29 @@ class AuthorRepository implements AuthorRepositoryInterface
             ->all();
     }
 
+    #[Override]
+    public function update(Author $author): bool
+    {
+        $count = AuthorModel::query()
+            ->whereKey($author->getId())
+            ->update([
+                'name' => $author->getName(),
+                'updated_at' => $author->getUpdatedAt(),
+            ]);
+
+        return $count >= 1;
+    }
+
+    #[Override]
+    public function delete(string $id): bool
+    {
+        $count = AuthorModel::query()
+            ->whereKey($id)
+            ->delete();
+
+        return $count >= 1;
+    }
+
     private function toEntity(AuthorModel $model): Author
     {
         return new Author(

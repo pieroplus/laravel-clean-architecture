@@ -14,4 +14,8 @@ interface AuthorRepositoryInterface
      * @return list<Author>
      */
     public function findAll(): array;
+
+    public function update(Author $author): bool;
+
+    public function delete(string $id): bool;
 }
